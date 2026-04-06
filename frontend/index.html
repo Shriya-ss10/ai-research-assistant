@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Research Assistant</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <header class="header">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <img src="assets/favicon.ico" alt="logo" class="logo-image"/>
+          </div>
+
+          <h1>AI Research Assistant</h1>
+        </div>
+
+        <p class="subtitle">Topic-bounded research powered by llama3.2:3b</p>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Input Section -->
+        <section class="input-section">
+          <div class="input-container">
+            <h2>
+              <i class="fas fa-search"></i>
+              Research Topic
+            </h2>
+
+            <p class="section-description">
+              Enter any topic you'd like to research. Our AI agents will analyze
+              it and provide a structured overview with key points.
+            </p>
+
+            <div class="input-group">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="topicInput"
+                  placeholder="e.g., Artificial Intelligence, Climate Change, Quantum Computing..."
+                  autocomplete="off"
+                />
+                <div id="autocompleteContainer" class="autocomplete-container hidden">
+                  <ul id="autocompleteList" class="autocomplete-list"></ul>
+                </div>
+              </div>
+
+              <button id="researchBtn" class="research-btn">
+                <i class="fas fa-paper-plane"></i>
+                Start Research
+              </button>
+            </div>
+
+            <div id="autocompleteContainer" class="autocomplete-container hidden">
+              <ul id="autocompleteList" class="autocomplete-list"></ul>
+            </div>
+
+            <div class="examples">
+              <p>Try these examples:</p>
+
+              <div class="example-tags">
+                <span class="example-tag">Renewable Energy</span>
+                <span class="example-tag">Blockchain Technology</span>
+                <span class="example-tag">Neural Networks</span>
+                <span class="example-tag">Space Exploration</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+          <div class="spinner"></div>
+
+          <p>AI agents are researching your topic...</p>
+
+          <div class="agent-animation">
+            <div class="agent agent-1">
+              <i class="fas fa-robot"></i>
+            </div>
+
+            <div class="agent agent-2">
+              <i class="fas fa-brain"></i>
+            </div>
+
+            <div class="agent agent-3">
+              <i class="fas fa-search"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+          <div class="results-header">
+            <h2>
+              <i class="fas fa-chart-bar"></i>
+              Research Results
+            </h2>
+
+            <div class="topic-display">
+              <span id="resultTopic"></span>
+
+              <div class="action-buttons">
+                <button id="sourcesBtn" class="sources-btn">
+                  <i class="fas fa-book-open"></i>
+                  Sources
+                </button>
+
+                <button id="exportResearchBtn" class="export-research-btn">
+                  <i class="fas fa-download"></i>
+                  Export Research
+                </button>
+
+                <button id="newResearchBtn" class="new-research-btn">
+                  <i class="fas fa-plus"></i>
+                  New Research
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overview Card -->
+          <div id="overviewCard" class="card overview-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-file-alt"></i>
+                  Overview
+                </h3>
+                <button class="copy-card-btn" data-card="overview">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <p id="overviewText" class="overview-text"></p>
+            </div>
+          </div>
+
+          <!-- Background Card -->
+          <div id="backgroundCard" class="card background-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-history"></i>
+                  Background
+                </h3>
+                <button class="copy-card-btn" data-card="background">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <p id="backgroundText" class="background-text"></p>
+            </div>
+          </div>
+
+          <!-- How It Works Card -->
+          <div id="howItWorksCard" class="card how-it-works-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-cogs"></i>
+                  How It Works
+                </h3>
+                <button class="copy-card-btn" data-card="how-it-works">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <ul id="howItWorksList" class="section-list"></ul>
+            </div>
+          </div>
+
+          <!-- Applications Card -->
+          <div id="applicationsCard" class="card applications-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-tools"></i>
+                  Applications
+                </h3>
+                <button class="copy-card-btn" data-card="applications">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <ul id="applicationsList" class="section-list"></ul>
+            </div>
+          </div>
+
+          <!-- Pros Card -->
+          <div id="prosCard" class="card pros-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-thumbs-up"></i>
+                  Advantages
+                </h3>
+                <button class="copy-card-btn" data-card="pros">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <ul id="prosList" class="section-list"></ul>
+            </div>
+          </div>
+
+          <!-- Limitations Card -->
+          <div id="limitationsCard" class="card limitations-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-exclamation-triangle"></i>
+                  Limitations
+                </h3>
+                <button class="copy-card-btn" data-card="limitations">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <ul id="limitationsList" class="section-list"></ul>
+            </div>
+          </div>
+
+          <!-- Future Scope Card -->
+          <div id="futureScopeCard" class="card future-scope-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-rocket"></i>
+                  Future Scope
+                </h3>
+                <button class="copy-card-btn" data-card="future-scope">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <p id="futureScopeText" class="future-scope-text"></p>
+            </div>
+          </div>
+
+          <!-- Key Takeaways Card -->
+          <div id="keyTakeawaysCard" class="card key-takeaways-card">
+            <div class="card-header">
+              <div class="card-header-content">
+                <h3>
+                  <i class="fas fa-lightbulb"></i>
+                  Key Takeaways
+                </h3>
+                <button class="copy-card-btn" data-card="key-takeaways">
+                  <i class="fas fa-copy"></i>
+                  <span class="btn-text">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <ul id="keyTakeawaysList" class="section-list"></ul>
+            </div>
+          </div>
+
+        <!-- Error Section -->
+        <div id="errorSection" class="error-section hidden">
+          <div class="error-card">
+            <div class="error-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+
+            <h3>Something went wrong</h3>
+
+            <p id="errorMessage">
+              Unable to connect to the research service. Please try again.
+            </p>
+
+            <button id="retryBtn" class="retry-btn">Retry</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sources Panel (Sliding Panel) -->
+      <div id="sourcesOverlay" class="sources-overlay hidden"></div>
+      
+      <div id="sourcesPanel" class="sources-panel">
+        <div class="sources-panel-header">
+          <div class="sources-panel-title">
+            <i class="fas fa-book-open"></i>
+            <h3>Sources</h3>
+          </div>
+          <button id="closeSourcesBtn" class="close-sources-btn">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="sources-panel-content">
+          <div id="sourcesList" class="sources-list">
+            <!-- Sources will be dynamically populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>AI Research Assistant App | Powered by llama3.2:3b</p>
+
+        <p class="backend-status">
+          <span id="backendStatus" class="status-dot"></span>
+
+          <span id="backendStatusText"> Backend: Checking... </span>
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
